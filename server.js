@@ -4,6 +4,12 @@ const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const connectDB = require("./config/db");
+const ApiError = require("./utils/apiError");
+const errorMiddleware = require("./middleware/error.middleware");
+
+const authRoutes = require("./routes/auth.routes");
+const roleRoutes = require("./routes/role.routes");
+const userRoutes = require("./routes/user.routes");
 
 const app = express();
 
@@ -21,6 +27,16 @@ app.use(
 app.get("/api/health", (req, res) => {
   res.json({ success: true, message: "EduStaff API is running" });
 });
+
+app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/roles", roleRoutes);
+app.use("/api/v1/users", userRoutes);
+
+app.use((req, res, next) => {
+  next(new ApiError(404, "Route not found"));
+});
+
+app.use(errorMiddleware);
 
 const PORT = process.env.PORT || 5000;
 
