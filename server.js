@@ -11,6 +11,7 @@ const authRoutes = require("./routes/auth.routes");
 const roleRoutes = require("./routes/role.routes");
 const userRoutes = require("./routes/user.routes");
 const staffProfileRoutes = require("./routes/staffProfile.routes");
+const timetableSlotRoutes = require("./routes/timetableSlot.routes");
 
 const app = express();
 
@@ -33,6 +34,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/roles", roleRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/staff", staffProfileRoutes);
+app.use("/api/timetable", timetableSlotRoutes);
 
 app.use((req, res, next) => {
   next(new ApiError(404, "Route not found"));

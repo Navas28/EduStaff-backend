@@ -17,8 +17,10 @@ const router = express.Router();
 
 router.use(authenticate);
 
-router.get("/classes", requirePermission(PERMISSIONS.MANAGE_STAFF), listClasses);
-router.get("/subjects", requirePermission(PERMISSIONS.MANAGE_STAFF), listSubjects);
+// Just static reference lists (24 class codes, 5 subjects), not staff data — any authenticated
+// user can read them, since other modules (e.g. Timetable) need them too.
+router.get("/classes", listClasses);
+router.get("/subjects", listSubjects);
 
 router.post("/", requirePermission(PERMISSIONS.MANAGE_STAFF), createStaffProfile);
 router.get("/", requirePermission(PERMISSIONS.MANAGE_STAFF), listStaffProfiles);
