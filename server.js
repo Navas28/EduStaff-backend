@@ -10,6 +10,7 @@ const errorMiddleware = require("./middleware/error.middleware");
 const authRoutes = require("./routes/auth.routes");
 const roleRoutes = require("./routes/role.routes");
 const userRoutes = require("./routes/user.routes");
+const staffProfileRoutes = require("./routes/staffProfile.routes");
 
 const app = express();
 
@@ -28,9 +29,10 @@ app.get("/api/health", (req, res) => {
   res.json({ success: true, message: "EduStaff API is running" });
 });
 
-app.use("/api/v1/auth", authRoutes);
-app.use("/api/v1/roles", roleRoutes);
-app.use("/api/v1/users", userRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/roles", roleRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/staff", staffProfileRoutes);
 
 app.use((req, res, next) => {
   next(new ApiError(404, "Route not found"));
