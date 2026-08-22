@@ -38,6 +38,15 @@ const userSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+    // Not in authentication.md's schema outline — added for the Notice Board's "unread since
+    // last login" indicator. lastLoginAt gets overwritten to "now" at the start of every login,
+    // before the feed is ever viewed, so comparing against it would mark everything read
+    // instantly. previousLoginAt holds the login before that, so "unread" means "posted since
+    // the start of your current session."
+    previousLoginAt: {
+      type: Date,
+      default: null,
+    },
   },
   { timestamps: true }
 );
