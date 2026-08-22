@@ -198,6 +198,34 @@ const assignClassTeacher = asyncHandler(async (req, res) => {
   res.status(200).json(new ApiResponse(200, profile, "Class teacher assigned"));
 });
 
+const setSalaryStructure = asyncHandler(async (req, res) => {
+  const { baseSalary, allowances = [], deductions = [] } = req.body;
+
+  if (typeof baseSalary !== "number" || baseSalary < 0) {
+    throw new ApiError(400, "A valid base salary is required");
+  }
+
+  const validateLineItems = (items, label) => {
+    for (const item of items) {
+      if (!item.title || typeof item.amount !== "number" || item.amount < 0) {
+        throw new ApiError(400, `Each ${label} needs a title and a non-negative amount`);
+      }
+    }
+  };
+  validateLineItems(allowances, "allowance");
+  validateLineItems(deductions, "deduction");
+
+  const profile = await StaffProfile.findByIdAndUpdate(
+    req.params.id,
+    { salaryStructure: { baseSalary, allowances, deductions } },
+    { new: true, runValidators: true }
+  ).populate("userId", "name email status");
+
+  if (!profile) throw new ApiError(404, "Staff profile not found");
+
+  res.status(200).json(new ApiResponse(200, profile, "Salary structure updated"));
+});
+
 module.exports = {
   listClasses,
   listSubjects,
@@ -207,4 +235,5 @@ module.exports = {
   updateStaffProfile,
   allocateTeachingDetails,
   assignClassTeacher,
+  setSalaryStructure,
 };

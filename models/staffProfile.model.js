@@ -72,6 +72,21 @@ const staffProfileSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+    salaryStructure: {
+      baseSalary: {
+        type: Number,
+        default: 0,
+        min: 0,
+      },
+      allowances: {
+        type: [{ title: { type: String, required: true, trim: true }, amount: { type: Number, required: true, min: 0 } }],
+        default: [],
+      },
+      deductions: {
+        type: [{ title: { type: String, required: true, trim: true }, amount: { type: Number, required: true, min: 0 } }],
+        default: [],
+      },
+    },
   },
   { timestamps: true }
 );

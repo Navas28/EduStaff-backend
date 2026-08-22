@@ -14,6 +14,7 @@ const staffProfileRoutes = require("./routes/staffProfile.routes");
 const timetableSlotRoutes = require("./routes/timetableSlot.routes");
 const attendanceRoutes = require("./routes/attendance.routes");
 const leaveRoutes = require("./routes/leave.routes");
+const payrollRoutes = require("./routes/payroll.routes");
 
 const app = express();
 
@@ -39,6 +40,7 @@ app.use("/api/staff", staffProfileRoutes);
 app.use("/api/timetable", timetableSlotRoutes);
 app.use("/api/attendance", attendanceRoutes);
 app.use("/api/leaves", leaveRoutes);
+app.use("/api/payroll", payrollRoutes);
 
 app.use((req, res, next) => {
   next(new ApiError(404, "Route not found"));

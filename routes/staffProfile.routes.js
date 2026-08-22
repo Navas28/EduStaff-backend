@@ -11,14 +11,13 @@ const {
   updateStaffProfile,
   allocateTeachingDetails,
   assignClassTeacher,
+  setSalaryStructure,
 } = require("../controllers/staffProfile.controller");
 
 const router = express.Router();
 
 router.use(authenticate);
 
-// Just static reference lists (24 class codes, 5 subjects), not staff data — any authenticated
-// user can read them, since other modules (e.g. Timetable) need them too.
 router.get("/classes", listClasses);
 router.get("/subjects", listSubjects);
 
@@ -36,6 +35,13 @@ router.patch(
   "/:id/class-teacher",
   requirePermission(PERMISSIONS.ALLOCATE_TEACHER_CLASSES),
   assignClassTeacher
+);
+
+// Lives on StaffProfile, but configuring it is Payroll's job, not Staff Directory's.
+router.patch(
+  "/:id/salary-structure",
+  requirePermission(PERMISSIONS.MANAGE_PAYROLL),
+  setSalaryStructure
 );
 
 module.exports = router;
